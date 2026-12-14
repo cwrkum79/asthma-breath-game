@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>เป่าให้โต เป่าให้หมุน</title>
+<meta name="claude:search" content="เกมฝึกหายใจสำหรับเด็กโรคหืดอายุ 6-12 ปี ใช้ไมโครโฟนตรวจจับเสียงลมเป่า มีเกมเป่าลูกโป่ง เกมเป่ากังหันลม และบันทึกความถี่การฝึกรายวัน คล้ายเกมฝึกปอดแบบ Blow and Grow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&display=swap">
+<style>
+:root{--bg:#d9f0ff;--card:#fff;--ink:#243b53;--sun:#ffc93c;--coral:#ff6b6b;--teal:#1fa89b;--muted:#5f7a92;--line:#c4dcee;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10263b;--card:#183650;--ink:#eaf4fb;--muted:#9bb7cc;--line:#2c5373}}
+:root[data-theme="dark"]{--bg:#10263b;--card:#183650;--ink:#eaf4fb;--muted:#9bb7cc;--line:#2c5373}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Mali','Noto Sans Thai',system-ui,sans-serif;font-weight:500;line-height:1.5}
+main{max-width:520px;margin:0 auto;padding:14px}
+h1{font-size:1.45rem;margin:6px 0 2px}
+.sub{color:var(--muted);margin:0 0 12px;font-size:.95rem}
+nav{display:flex;gap:6px;margin-bottom:12px}
+nav button{flex:1;padding:10px 4px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;font:inherit;font-weight:700;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--sun);border-color:var(--sun);color:#243b53}
+button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.card{background:var(--card);border-radius:22px;padding:16px;border:2px solid var(--line);margin-bottom:12px}
+.stage{position:relative;height:300px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border-radius:18px;background:linear-gradient(#bfe6ff,#eaf7ff)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .stage{background:linear-gradient(#1d4a6e,#2a6591)}}
+#balloon{width:150px;height:185px;transform-origin:50% 100%;transform:scale(.25);margin-bottom:8px;transition:transform .08s linear}
+#balloon svg{width:100%;height:100%;overflow:visible}
+#wind{display:none;align-self:center;width:230px;height:230px}
+.meter{height:16px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.meter i{display:block;height:100%;width:0;background:var(--teal);border-radius:99px;transition:width .08s}
+.goal i{background:var(--sun)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.95rem}
+.big{width:100%;margin-top:10px;padding:14px;border:0;border-radius:16px;background:var(--coral);color:#fff;font:inherit;font-weight:700;font-size:1.15rem;cursor:pointer}
+.big.alt{background:var(--teal)}
+.big.stop{background:var(--muted)}
+.hint{color:var(--muted);font-size:.9rem;margin:6px 0 0}
+.stars{font-size:1.4rem;letter-spacing:2px}
+#msg{min-height:1.6em;font-weight:700;text-align:center;margin:8px 0 0}
+label{display:block;font-size:.9rem;color:var(--muted)}
+input[type=range]{width:100%}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stat b{display:block;font-size:1.5rem}
+.stat span{font-size:.85rem;color:var(--muted)}
+.week{display:flex;gap:6px;align-items:flex-end;height:90px;margin-top:8px}
+.week div{flex:1;text-align:center;font-size:.75rem;color:var(--muted)}
+.week i{display:block;background:var(--teal);border-radius:8px 8px 3px 3px;min-height:4px;margin-bottom:3px}
+ul{list-style:none;padding:0;margin:8px 0 0}
+li{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:.92rem}
+.link{background:none;border:0;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer;padding:6px 0}
+.note{font-size:.8rem;color:var(--muted);text-align:center;margin:8px 0 24px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){#balloon,.meter i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>เป่าให้โต เป่าให้หมุน</h1>
+<p class="sub">สูดลมเข้าลึก ๆ แล้วเป่าออกช้า ๆ ยาว ๆ</p>
+<nav role="tablist">
+<button role="tab" aria-selected="true" data-tab="balloon">ลูกโป่ง</button>
+<button role="tab" aria-selected="false" data-tab="wind">กังหันลม</button>
+<button role="tab" aria-selected="false" data-tab="log">บันทึก</button>
+</nav>
+
+<section id="play">
+<div class="card">
+<div class="stage" id="stage">
+<div id="balloon"><svg viewBox="0 0 150 185"><ellipse cx="75" cy="72" rx="62" ry="70" fill="#ff6b6b"/><ellipse cx="52" cy="48" rx="14" ry="22" fill="#fff" opacity=".35" transform="rotate(25 52 48)"/><path d="M68 140h14l-7 12z" fill="#e04e4e"/><path d="M75 152c-10 12 10 20 0 33" fill="none" stroke="#243b53" stroke-width="2.5"/></svg></div>
+<svg id="wind" viewBox="-100 -100 200 200"><rect x="-4" y="0" width="8" height="100" rx="4" fill="#8b6b4a"/><g id="blades"><path d="M0 0L0-90Q50-80 45-30z" fill="#ffc93c"/><path d="M0 0L90 0Q80 50 30 45z" fill="#ff6b6b"/><path d="M0 0L0 90Q-50 80-45 30z" fill="#1fa89b"/><path d="M0 0L-90 0Q-80-50-30-45z" fill="#6c63ff"/><circle r="9" fill="#fff" stroke="#243b53" stroke-width="3"/></g></svg>
+</div>
+<div class="row"><span id="goalTxt">เป้าหมายรอบนี้</span><span class="stars" id="stars">☆☆☆</span></div>
+<div class="meter goal"><i id="goalBar"></i></div>
+<div class="row"><span>แรงลมของหนู</span><span id="lvl">ด่าน 1</span></div>
+<div class="meter"><i id="powBar"></i></div>
+<p id="msg"></p>
+<button class="big" id="startBtn">เริ่มเล่น</button>
+<button class="big alt" id="holdBtn" hidden>กดค้างเพื่อเป่า (แทนไมค์)</button>
+<p class="hint" id="micHint">กด "เริ่มเล่น" แล้วอนุญาตให้ใช้ไมโครโฟน เป่าลมใกล้ ๆ ไมค์ที่ปลายนิ้วโป้งของเครื่อง</p>
+<label for="sens" style="margin-top:10px">ความไวไมโครโฟน</label>
+<input type="range" id="sens" min="4" max="40" value="16">
+</div>
+</section>
+
+<section id="logv" hidden>
+<div class="card">
+<div class="stat"><div><b id="sDays">0</b><span>วันติดต่อกัน</span></div><div><b id="sCount">0</b><span>ครั้งที่ฝึก</span></div><div><b id="sMin">0</b><span>วินาทีที่เป่าได้ยาวสุด</span></div></div>
+<div class="week" id="week"></div>
+<p class="hint">7 วันล่าสุด (วินาทีที่เป่า)</p>
+</div>
+<div class="card"><b>ประวัติการเล่น</b><ul id="hist"></ul><p id="empty" class="hint">ยังไม่มีบันทึก ลองเล่นเกมแรกดูนะ</p>
+<button class="link" id="clear">ล้างบันทึกทั้งหมด</button></div>
+</section>
+<p class="note">เครื่องมือช่วยฝึกหายใจ ไม่ใช่การวินิจฉัยโรค ควรฝึกภายใต้คำแนะนำของแพทย์หรือพยาบาล บันทึกเก็บในเครื่องนี้เท่านั้น</p>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var KEY='breathgame.v1',tab='balloon',running=false,sim=0,level=0,lvlNum=1,stars=0,goal=0,blowing=0,longest=0,total=0,last=0,ang=0,idle=0;
+var ctx,an,buf,stream,haveMic=false,raf;
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return []}}
+function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+function msg(t){$('msg').textContent=t}
+function target(){return Math.min(3+lvlNum*1.5,12)}
+function setTab(t){
+tab=t;document.querySelectorAll('nav button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.tab===t)});
+if(running)stop();
+var g=t!=='log';$('play').hidden=!g;$('logv').hidden=g;
+if(g){var w=t==='wind';$('balloon').style.display=w?'none':'';$('wind').style.display=w?'block':'none';
+$('stage').style.alignItems=w?'center':'flex-end';resetRound();msg('')}
+else render();
+}
+function resetRound(){goal=0;$('goalBar').style.width='0';$('balloon').style.transform='scale(.25)';$('lvl').textContent='ด่าน '+lvlNum;
+$('goalTxt').textContent=(tab==='wind'?'เป่ากังหันให้ครบ ':'เป่าลูกโป่งให้ครบ ')+target().toFixed(0)+' วินาที'}
+function starsTxt(){var s='';for(var i=0;i<3;i++)s+=i<stars%3||(stars>0&&stars%3===0)?'★':'☆';return s}
+async function initMic(){
+if(haveMic)return true;
+try{
+stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+ctx=new (window.AudioContext||window.webkitAudioContext)();
+var src=ctx.createMediaStreamSource(stream);an=ctx.createAnalyser();an.fftSize=1024;src.connect(an);buf=new Float32Array(an.fftSize);haveMic=true;return true;
+}catch(e){return false}}
+function micLevel(){
+if(!haveMic)return 0;an.getFloatTimeDomainData(buf);var s=0;for(var i=0;i<buf.length;i++)s+=buf[i]*buf[i];
+var rms=Math.sqrt(s/buf.length);return Math.min(1,rms*(+$('sens').value));}
+async function start(){
+$('startBtn').disabled=true;
+var ok=await initMic();
+if(ok&&ctx.state==='suspended')await ctx.resume();
+$('startBtn').disabled=false;
+$('holdBtn').hidden=ok;
+$('micHint').textContent=ok?'เป่าลมออกทางปากใกล้ ๆ ไมค์ ยิ่งเป่านานยิ่งได้ดาว':'เปิดไมค์ไม่ได้ ใช้ปุ่มกดค้างแทนได้เลย (ถ้าต้องการใช้ไมค์ ให้อนุญาตในการตั้งค่าเบราว์เซอร์)';
+running=true;stars=0;lvlNum=1;blowing=0;longest=0;total=0;idle=0;last=performance.now();
+$('stars').textContent='☆☆☆';resetRound();msg('เริ่มเป่าได้เลย!');
+$('startBtn').textContent='จบการฝึก';$('startBtn').className='big stop';
+raf=requestAnimationFrame(loop);
+}
+function stop(){
+running=false;cancelAnimationFrame(raf);
+$('startBtn').textContent='เริ่มเล่น';$('startBtn').className='big';$('holdBtn').hidden=true;
+$('powBar').style.width='0';
+if(total>1){var a=load();a.push({t:Date.now(),d:new Date().toLocaleDateString('en-CA'),g:tab,sec:Math.round(total),best:Math.round(longest*10)/10,st:stars});save(a);msg('เก่งมาก! เป่ารวม '+Math.round(total)+' วินาที ได้ '+stars+' ดาว')}
+if(haveMic&&ctx&&ctx.state==='running')ctx.suspend();
+}
+function loop(now){
+if(!running)return;
+var dt=Math.min(.1,(now-last)/1000);last=now;
+var raw=sim?0.8:micLevel();level+=(raw-level)*0.35;
+$('powBar').style.width=Math.round(level*100)+'%';
+var on=level>0.25;
+if(on){blowing+=dt;total+=dt;idle=0;if(blowing>longest)longest=blowing;goal+=dt*(0.6+level)}
+else{blowing=0;idle+=dt;goal=Math.max(0,goal-dt*(tab==='wind'?0.25:0.6))}
+var T=target(),p=Math.min(1,goal/T);
+$('goalBar').style.width=Math.round(p*100)+'%';
+if(tab==='balloon')$('balloon').style.transform='scale('+(0.25+0.85*p)+')';
+else{ang+=(on?level*14:0)+Math.min(3,goal/T*3);$('blades').setAttribute('transform','rotate('+ang+')')}
+if(on&&p<1)msg(blowing>2?'ยาว ๆ แบบนี้แหละ เยี่ยม!':'ดีมาก เป่าต่อไป');
+else if(!on&&p<1)msg(idle>1.5?'สูดลมเข้าลึก ๆ แล้วเป่าอีกครั้ง':'');
+if(p>=1){
+stars++;$('stars').textContent=starsTxt();
+msg(tab==='balloon'?'ปัง! ลูกโป่งใหญ่สุดแล้ว ได้ 1 ดาว ⭐':'กังหันหมุนติ้ว! ได้ 1 ดาว ⭐');
+if(stars%3===0){lvlNum++;msg('ครบ 3 ดาว! ขึ้นด่าน '+lvlNum+' 🎉')}
+resetRound();
+}
+raf=requestAnimationFrame(loop);
+}
+function render(){
+var a=load(),days={};a.forEach(function(r){days[r.d]=(days[r.d]||0)+r.sec});
+var streak=0,d=new Date();
+if(!days[d.toLocaleDateString('en-CA')])d.setDate(d.getDate()-1);
+while(days[d.toLocaleDateString('en-CA')]){streak++;d.setDate(d.getDate()-1)}
+$('sDays').textContent=streak;$('sCount').textContent=a.length;
+$('sMin').textContent=a.reduce(function(m,r){return Math.max(m,r.best||0)},0);
+var w=$('week');w.innerHTML='';var vals=[],mx=1,names=['อา','จ','อ','พ','พฤ','ศ','ส'];
+for(var i=6;i>=0;i--){var x=new Date();x.setDate(x.getDate()-i);var v=days[x.toLocaleDateString('en-CA')]||0;vals.push([names[x.getDay()],v]);if(v>mx)mx=v}
+vals.forEach(function(v){var c=document.createElement('div'),b=document.createElement('i');b.style.height=Math.round(v[1]/mx*60)+'px';c.appendChild(b);c.appendChild(document.createTextNode(v[0]));c.title=v[1]+' วินาที';w.appendChild(c)});
+var h=$('hist');h.innerHTML='';
+a.slice(-8).reverse().forEach(function(r){var li=document.createElement('li'),s1=document.createElement('span'),s2=document.createElement('span');
+s1.textContent=new Date(r.t).toLocaleDateString('th-TH',{day:'numeric',month:'short'})+' · '+(r.g==='wind'?'กังหัน':'ลูกโป่ง');
+s2.textContent=r.sec+' วิ · '+r.st+' ดาว';li.appendChild(s1);li.appendChild(s2);h.appendChild(li)});
+$('empty').hidden=a.length>0;
+}
+document.querySelectorAll('nav button').forEach(function(b){b.addEventListener('click',function(){setTab(b.dataset.tab)})});
+$('startBtn').addEventListener('click',function(){running?stop():start()});
+var hb=$('holdBtn');
+['pointerdown'].forEach(function(e){hb.addEventListener(e,function(ev){ev.preventDefault();sim=1})});
+['pointerup','pointerleave','pointercancel'].forEach(function(e){hb.addEventListener(e,function(){sim=0})});
+$('clear').addEventListener('click',function(){var b=$('clear');if(b.dataset.ok){save([]);b.textContent='ล้างบันทึกทั้งหมด';delete b.dataset.ok;render()}else{b.dataset.ok=1;b.textContent='กดอีกครั้งเพื่อยืนยันการลบ'}});
+setTab('balloon');
+})();
+</script>
+</body>
+</html>
